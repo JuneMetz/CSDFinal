@@ -172,7 +172,7 @@ m+m_{p}\cos^{2}\alpha
 $$\ddot{\alpha}=-\frac{1}{\ell}\begin{bmatrix}
 \cos\alpha & 0 & \sin\alpha
 \end{bmatrix}\ddot{\xi}+\frac{g}{\ell}\sin\alpha$$
-$$\ddot{\alpha}=\frac{1}{m+m_{p}}(\begin{bmatrix}
+$$\ddot{\alpha}=\frac{1}{\ell (m+m_{p})}(\begin{bmatrix}
 -\cos\alpha & 0 & \sin\alpha
 \end{bmatrix}(R\begin{bmatrix}
 0 \\
@@ -294,7 +294,7 @@ m_{p}\sin\alpha \cos\alpha \\
 0 \\
 m+m_{p}\cos^{2}\alpha
 \end{bmatrix},A^{-1}_{t}(\alpha)=\begin{bmatrix}
--\frac{\cos\alpha}{m+m_{p}} & 0 & \frac{\sin\alpha}{m+m_{p}}
+-\frac{\cos\alpha}{\ell(m+m_{p})} & 0 & \frac{\sin\alpha}{\ell(m+m_{p})}
 \end{bmatrix},P^{-1}_{t}(\alpha)=\begin{bmatrix}
 \frac{m+m_{p}\cos^{2}\alpha}{m(m+m_{p})} & 0 & -\frac{m_{p}\sin\alpha \cos\alpha}{m(m+m_{p})} \\
 0 & \frac{1}{m} & 0 \\
@@ -336,6 +336,7 @@ u_{T} \\
 ---
 ### Default Nonlinear System
 
+We linearize around everything zero except $u_{T}=g(m+m_{p})$, though the name of $u_{T}$ will not change. If we define $R_{3}$ to be the third column of the rotation matrix:
 Therefore the autonomous portion is:
 $$\frac{\partial}{\partial t}\begin{bmatrix}
 \xi \\
@@ -346,41 +347,15 @@ $$\frac{\partial}{\partial t}\begin{bmatrix}
 \dot{\alpha}
 \end{bmatrix}=\begin{bmatrix}
 \dot{\xi} \\
-P^{-1}_{t}(\alpha)\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}(\alpha)\right) \\
+P^{-1}_{t}(\alpha)\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}(\alpha)+g(m+m_{p})R_{3}(\eta)\right) \\
 W^{-1}(\eta)\nu \\
 I_{n}^{-1}[\nu]_{\times} I_{n}\nu \\
 \dot{\alpha} \\
--k_{D}A^{-1}_{t}(\alpha)\dot{\xi}
+A^{-1}_{t}(\alpha)(g(m+m_{p})R_{3}(\eta)-k_{D}\dot{\xi})
 \end{bmatrix}$$
 Where $[\nu]_{\times}$ is the skew-symmetric matrix of $\nu$.
 And the input portion is ($B$ matrix):
-$$\frac{\partial}{\partial t}\begin{bmatrix}
-\xi \\
-\dot{\xi} \\
-\eta \\
-\nu \\
-\alpha \\
-\dot{\alpha}
-\end{bmatrix}=\begin{bmatrix}
-0 & 0 \\
-P^{-1}_{t}(\alpha)R(\eta)\begin{bmatrix}
-0 \\
-0 \\
-1
-\end{bmatrix} & 0 \\
-0 & 0 \\
-0 & I_{n}^{-1} \\
-0 & 0 \\
-A^{-1}_{t}(\alpha)R(\eta)\begin{bmatrix}
-0 \\
-0 \\
-1
-\end{bmatrix} & 0
-\end{bmatrix}\begin{bmatrix}
-u_{T} \\
-\tau_{B}
-\end{bmatrix}$$
-If we define $R_{3}$ to be the third column of the rotation matrix:
+
 $$\frac{\partial}{\partial t}\begin{bmatrix}
 \xi \\
 \dot{\xi} \\
@@ -402,11 +377,11 @@ u_{T} \\
 The Jacobian of the autonomous portion is ($A$ matrix):
 $$\begin{bmatrix}
 0 & I & 0 & 0 & 0 & 0 \\
-0 & -k_{D}P_{t}^{-1} & 0 & 0 & P_{t,a}^{-1}\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}\right)-gP_{t}^{-1}M_{g,a} & 2m_{p}\ell P_{t}^{-1}\dot{\alpha} \\
+0 & -k_{D}P_{t}^{-1} & g(m+m_{p})P_{t}^{-1}R_{3,\eta}(\eta) & 0 & P_{t,a}^{-1}\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}+g(m+m_{p})R_{3}\right)-gP_{t}^{-1}M_{g,a} & 2m_{p}\ell P_{t}^{-1}\dot{\alpha} \\
 0 & 0 & W^{-1}_{\eta}\nu & W^{-1} & 0 & 0 \\
 0 & 0 & 0 & I_{n}^{-1}([\nu]_{\times}I_{n}-[I_{n}\nu]_{\times}) & 0 & 0 \\
 0 & 0 & 0 & 0 & 0 & 1 \\
-0 & -k_{D}A_{t}^{-1} & 0 & 0 & -k_{D}A_{t,\alpha}^{-1}\dot{\xi} & 0
+0 & -k_{D}A_{t}^{-1} & g(m+m_{p})A^{-1}_{t}(\alpha)R_{3,\eta}(\eta) & 0 & A^{-1}_{t,\alpha}(\alpha)(g(m+m_{p})R_{3}(\eta)-k_{D}\dot{\xi}) & 0
 \end{bmatrix}$$
 Note subscript is derivative, so $P_{t,\alpha}^{-1}=\frac{\partial}{\partial\alpha}P_{t}^{-1}(\alpha)$. Vector derivatives (like $W_{\eta}^{-1}$) are tensors, so each case is its own matrix multiplication.
 ###### Important matrices
@@ -416,7 +391,7 @@ m_{p}\sin\alpha \cos\alpha \\
 m+m_{p}\cos^{2}\alpha
 \end{bmatrix}$$
 $$A^{-1}_{t}(\alpha)=\begin{bmatrix}
--\frac{\cos\alpha}{m+m_{p}} & 0 & \frac{\sin\alpha}{m+m_{p}}
+-\frac{\cos\alpha}{\ell(m+m_{p})} & 0 & \frac{\sin\alpha}{\ell(m+m_{p})}
 \end{bmatrix}$$
 $$P^{-1}_{t}(\alpha)=\begin{bmatrix}
 \frac{m+m_{p}\cos^{2}\alpha}{m(m+m_{p})} & 0 & -\frac{m_{p}\sin\alpha \cos\alpha}{m(m+m_{p})} \\
@@ -455,7 +430,71 @@ f_{3} \\
 f_{4}
 \end{bmatrix}$$
 Which relates our control inputs to the motor forces, where the maximum force constraint is applied. This matrix is invertible.
-
+$$M_{g}(0)=\begin{bmatrix}
+0 \\
+0 \\
+m+m_{p}
+\end{bmatrix}$$
+$$A^{-1}_{t}(0)=\begin{bmatrix}
+-\frac{1}{\ell(m+m_{p})} & 0 & 0
+\end{bmatrix}$$
+$$P^{-1}_{t}(0)=\begin{bmatrix}
+\frac{1}{m} & 0 & 0 \\
+0 & \frac{1}{m} & 0 \\
+0 & 0 & \frac{1}{m+m_{p}}
+\end{bmatrix}$$
+$$R_{3}(0)=\begin{bmatrix}
+0 \\
+0 \\
+1
+\end{bmatrix}$$
+$$R_{3,\eta}(\eta)=\begin{bmatrix}
+-\cos \psi \sin \theta \sin \phi+\sin \psi \cos \phi & \cos \psi \cos \theta \cos \phi & -\sin \psi \sin \theta \cos \phi+\cos \psi \sin \phi \\
+-\sin \psi \sin \theta \sin \phi-\cos \psi \cos \phi & \sin \psi \cos \theta \cos \phi & \cos \psi \sin \theta \cos \phi+\sin \psi \sin \phi \\
+-\cos \theta \sin \phi & -\sin \theta \cos \phi & 0
+\end{bmatrix}$$
+$$R_{3,\eta}(0)=\begin{bmatrix}
+0 & 1 & 0 \\
+-1 & 0 & 0 \\
+0 & 0 & 0
+\end{bmatrix}$$
+$$W^{-1}(0)=\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}$$
+$$M_{g,\alpha}(\alpha)=\begin{bmatrix}
+m_{p}( \cos ^{2}\alpha-\sin ^{2}\alpha) \\
+0 \\
+-2m_{p}\sin\alpha\cos\alpha
+\end{bmatrix}$$
+$$M_{g,\alpha}(0)=\begin{bmatrix}
+m_{p} \\
+0 \\
+0
+\end{bmatrix}$$
+$$A^{-1}_{t,\alpha}(\alpha)=\begin{bmatrix}
+\frac{\sin\alpha}{\ell(m+m_{p})} & 0 & \frac{\cos\alpha}{\ell(m+m_{p})}
+\end{bmatrix}$$
+$$A^{-1}_{t,0}(\alpha)=\begin{bmatrix}
+0 & 0 & \frac{1}{\ell(m+m_{p})}
+\end{bmatrix}$$
+$$P^{-1}_{t,\alpha}(\alpha)=\begin{bmatrix}
+\frac{-2m_{p}\sin\alpha\cos\alpha}{m(m+m_{p})} & 0 & -\frac{m_{p}(\cos ^{2}\alpha-\sin ^{2}\alpha)}{m(m+m_{p})} \\
+0 & 0 & 0 \\
+-\frac{m_{p}(\cos ^{2}\alpha-\sin ^{2}\alpha)}{m(m+m_{p})} & 0 & \frac{2m_{p}\sin \alpha \cos \alpha}{m(m+m_{p})}
+\end{bmatrix}$$
+$$P^{-1}_{t,\alpha}(0)=\begin{bmatrix}
+0 & 0 & -\frac{m_{p}}{m(m+m_{p})} \\
+0 & 0 & 0 \\
+-\frac{m_{p}}{m(m+m_{p})} & 0 & 0
+\end{bmatrix}$$
+$$W^{-1}(\eta)=\begin{bmatrix}
+1 & \sin \phi \tan \theta & \cos \phi \tan \theta \\
+0 & \cos \phi & -\sin \phi \\
+0 & \sin \phi \sec \theta & \cos \phi \sec \theta
+\end{bmatrix}$$
+$$W_{\eta}^{-1}\nu=0$$
 ---
 ### Derivation 2
 Now first say that we want to change a state $\alpha\to s_{\alpha}=\sin(\alpha)$
