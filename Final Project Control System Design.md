@@ -347,7 +347,7 @@ $$\frac{\partial}{\partial t}\begin{bmatrix}
 \dot{\alpha}
 \end{bmatrix}=\begin{bmatrix}
 \dot{\xi} \\
-P^{-1}_{t}(\alpha)\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}(\alpha)+g(m+m_{p})R_{3}(\eta)\right) \\
+P^{-1}_{t}(\alpha)\left(-k_{D}\dot{\xi}+m_{p}\ell c(\alpha,\dot{\alpha})-gM_{g}(\alpha)+g(m+m_{p})R_{3}(\eta)\right) \\
 W^{-1}(\eta)\nu \\
 I_{n}^{-1}[\nu]_{\times} I_{n}\nu \\
 \dot{\alpha} \\
@@ -377,7 +377,7 @@ u_{T} \\
 The Jacobian of the autonomous portion is ($A$ matrix):
 $$\begin{bmatrix}
 0 & I & 0 & 0 & 0 & 0 \\
-0 & -k_{D}P_{t}^{-1} & g(m+m_{p})P_{t}^{-1}R_{3,\eta}(\eta) & 0 & P_{t,a}^{-1}\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}+g(m+m_{p})R_{3}\right)-gP_{t}^{-1}M_{g,a} & 2m_{p}\ell P_{t}^{-1}\dot{\alpha} \\
+0 & -k_{D}P_{t}^{-1} & g(m+m_{p})P_{t}^{-1}R_{3,\eta}(\eta) & 0 & P_{t,a}^{-1}\left(-k_{D}\dot{\xi}+m_{p}\ell\dot{\alpha}^{2}-gM_{g}+g(m+m_{p})R_{3}\right)+P_{t}^{-1}(m_{p}\ell c_{\alpha}-gM_{g,a}) & 2m_{p}\ell P_{t}^{-1}c_{\dot{\alpha}} \\
 0 & 0 & W^{-1}_{\eta}\nu & W^{-1} & 0 & 0 \\
 0 & 0 & 0 & I_{n}^{-1}([\nu]_{\times}I_{n}-[I_{n}\nu]_{\times}) & 0 & 0 \\
 0 & 0 & 0 & 0 & 0 & 1 \\
@@ -407,6 +407,11 @@ $$W^{-1}(\eta)=\begin{bmatrix}
 1 & \sin \phi \tan \theta & \cos \phi \tan \theta \\
 0 & \cos \phi & -\sin \phi \\
 0 & \sin \phi \sec \theta & \cos \phi \sec \theta
+\end{bmatrix}$$
+$$c(\alpha,\dot{\alpha})=\dot{\alpha}^{2}\begin{bmatrix}
+\sin\alpha \\
+0 \\
+\cos\alpha
 \end{bmatrix}$$
 ###### Constants
 $$I_{n}=\begin{bmatrix}
@@ -448,6 +453,11 @@ $$R_{3}(0)=\begin{bmatrix}
 0 \\
 1
 \end{bmatrix}$$
+$$c(0,0)=\begin{bmatrix}
+0 \\
+0 \\
+0
+\end{bmatrix}$$
 $$R_{3,\eta}(\eta)=\begin{bmatrix}
 -\cos \psi \sin \theta \sin \phi+\sin \psi \cos \phi & \cos \psi \cos \theta \cos \phi & -\sin \psi \sin \theta \cos \phi+\cos \psi \sin \phi \\
 -\sin \psi \sin \theta \sin \phi-\cos \psi \cos \phi & \sin \psi \cos \theta \cos \phi & \cos \psi \sin \theta \cos \phi+\sin \psi \sin \phi \\
@@ -476,7 +486,7 @@ m_{p} \\
 $$A^{-1}_{t,\alpha}(\alpha)=\begin{bmatrix}
 \frac{\sin\alpha}{\ell(m+m_{p})} & 0 & \frac{\cos\alpha}{\ell(m+m_{p})}
 \end{bmatrix}$$
-$$A^{-1}_{t,0}(\alpha)=\begin{bmatrix}
+$$A^{-1}_{t,\alpha}(0)=\begin{bmatrix}
 0 & 0 & \frac{1}{\ell(m+m_{p})}
 \end{bmatrix}$$
 $$P^{-1}_{t,\alpha}(\alpha)=\begin{bmatrix}
@@ -495,6 +505,11 @@ $$W^{-1}(\eta)=\begin{bmatrix}
 0 & \sin \phi \sec \theta & \cos \phi \sec \theta
 \end{bmatrix}$$
 $$W_{\eta}^{-1}\nu=0$$
+$$c_{\alpha}(0,0)=c_{\dot{\alpha}}(0,0)=\begin{bmatrix}
+0 \\
+0 \\
+0
+\end{bmatrix}$$
 ---
 ### Derivation 2
 Now first say that we want to change a state $\alpha\to s_{\alpha}=\sin(\alpha)$
