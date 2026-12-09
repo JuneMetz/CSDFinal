@@ -1,0 +1,26 @@
+function [L, S, E] = genObserver(A,B,C,D,Hess,control_variance,parameter)
+    [Perm, permutation] = partitioner(diag(C));
+    korder = sum(diag(C));
+    forder = size(C,1);
+    uorder = forder - korder;
+    pA = Perm*A*Perm';
+    pB = Perm*B;
+    pC = Perm*C*Perm';
+    pD = Perm*D;
+    pHess = Hess(:,:,permutation);
+    PH = [Perm zeros(14,4); zeros(4,14) eye(4)];
+    pHess = pagemtimes(pHess,PH');
+    pHess = pagemtimes(PH,pHess);
+    Pz = diag([parameter.state_variance(permutation) control_variance]);
+    M = pagemtimes(pHess,Pz);
+    Mflat = reshape(M, [], forder);
+    Qlin = 0.5*(Mflat'*Mflat);
+    Q_process = Qlin + 1e-6 * eye(forder);
+    observed_indices = permutation(1:korder);
+    R_meas = parameter.O_state_control_ratio * diag(parameter.state_variance(observed_indices));
+    C_obs = pC(1:korder, :);
+    G = eye(forder);
+    [L, S, E] = lqe(pA, G, C_obs, Q_process, R_meas);
+    L = Perm' * L;
+    S = Perm' * S * Perm;
+end

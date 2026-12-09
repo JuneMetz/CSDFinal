@@ -54,6 +54,11 @@ parameter.wp(:,7) = [3; 2; 3];
 parameter.wp(:,8) = [6; 5; 4];
 parameter.wp(:,9) = [9; 6; 5];
 parameter.ell = parameter.l;
+parameter.observable = [1 1 1 0 0 0 1 1 1 0 0 0 1 0];
+parameter.control_weight = [1 1 1 5 5 5 3 3 3 3 3 3 1 3];
+parameter.K_state_control_ratio = 1;
+parameter.O_state_control_ratio = 0.01;
+parameter.state_variance = [1 1 1 5 5 5 3 3 3 3 3 3 1 3];
 filename = "params.mat";
 save(filename, "parameter");
 
